@@ -1,0 +1,39 @@
+
+name: VPNCLIENTPRO3 SUB3 Auto Update
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vpnclientpro3-sub3
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run subscription builder
+        run: python sub3/fetch_sub3.py
+
+      - name: Commit updated subscription
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update VPNCLIENTPRO3 SUB3"
+          file_pattern: sub3/vpnclientpro3.txt
