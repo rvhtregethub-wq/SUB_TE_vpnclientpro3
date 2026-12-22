@@ -1,15 +1,16 @@
-name: VPNCLIENTPRO3 V2Ray Auto Update
+
+name: VLESS SOCKS Auto Update
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: v2ray-sub-update
+  group: vless-socks-update
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -25,15 +26,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch and build subscription
-        run: python fetch_v2ray_sub.py
+      - name: Build subscription
+        run: python sub2/vless_builder.py
 
       - name: Commit subscription
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v2rayng.txt
-          git diff --cached --quiet || git commit -m "Update V2Ray subscription"
+          git add sub2/vless-socks.txt
+          git diff --cached --quiet || git commit -m "Update VLESS SOCKS subscription"
 
-      - name: Push updates
+      - name: Push
         run: git push
